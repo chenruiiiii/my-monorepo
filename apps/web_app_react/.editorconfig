@@ -1,0 +1,17 @@
+# 根目录标识（必须最顶部）
+root = true
+
+[*] # 匹配所有文件
+charset = utf-8       # 文件编码（统一 UTF-8）
+end_of_line = lf      # 换行符（强制 LF，兼容 Unix/macOS/现代 Windows）
+insert_final_newline = true # 文件末尾加空行
+trim_trailing_whitespace = true # 自动删行尾空白
+
+# 针对 Markdown 文件（.md）
+[*.{md}]
+trim_trailing_whitespace = false # Markdown 保留行尾空白（如换行）
+max_line_length = 80   # Markdown 正文宽度 80
+
+# 针对 HTML 文件（.html）
+[*.{html}]
+html_whitespace_sensitivity = ignore # HTML 忽略空白敏感

@@ -1,0 +1,49 @@
+{
+  "name": "my-monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "turbo start --parallel --filter=\"{@my-monorepo/web-app-react}\"",
+    "build": "turbo build --parallel --filter=\"{@my-monorepo/web-app-react}\"",
+    "preview": "turbo preview --parallel --filter=\"{@my-monorepo/web-app-react}\"",
+    "lint": "eslint --ext .ts,.tsx,.js,.jsx ./packages/**/*",
+    "format": "prettier --write ./packages/**/*"
+  },
+  "pnpm": {
+    "workspaces": [
+      "packages/**"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.18.3",
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@turbo/gen": "^2.5.8",
+    "@types/node": "^18.19.130",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
+    "eslint": "^9.38.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "jiti": "^2.6.1",
+    "prettier": "^3.6.2",
+    "react-app-rewired": "^2.2.1",
+    "turbo": "^2.5.8"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.38.0",
+    "cors": "^2.8.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.4.0",
+    "nodemon": "^3.1.11",
+    "typescript-eslint": "^8.46.2"
+  },
+  "preinstall": "npx only-allow pnpm"
+}

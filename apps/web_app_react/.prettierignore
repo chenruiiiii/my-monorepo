@@ -1,0 +1,42 @@
+# 构建输出目录
+dist/
+build/
+out/
+
+# 依赖目录
+node_modules/
+
+# 静态资源
+public/
+assets/
+images/
+fonts/
+icons/
+
+# 配置文件
+.env
+.env.local
+.env.development
+.env.production
+.editorconfig
+.eslintrc.js
+.prettierrc.js
+
+# 测试/覆盖率报告
+coverage/
+.nyc_output/
+*.test.js
+*.spec.tsx
+
+# IDE/编辑器缓存
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# 其他
+*.log
+*.tmp
+.DS_Store

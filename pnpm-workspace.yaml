@@ -1,0 +1,5 @@
+packages:
+# 共享包
+- 'packages/*'
+# 项目
+- 'apps/*'
