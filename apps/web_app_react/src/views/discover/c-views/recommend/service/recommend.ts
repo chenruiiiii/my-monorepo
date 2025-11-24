@@ -1,11 +1,11 @@
-import { HTTP } from "@/services"
+import { HTTP } from '@/services'
 
 /* 
   @description 获取轮播图数据
  */
 export const getRecommendApi = () => {
   return HTTP.get({
-    url: "/banners"
+    url: '/banners',
   })
 }
 
@@ -14,6 +14,15 @@ export const getRecommendApi = () => {
 */
 export const getHotRecommendApi = () => {
   return HTTP.get({
-    url:'/hot-recommend'
+    url: '/hot-recommend',
+  })
+}
+
+/* 
+  @description 获取个性化推荐数据
+*/
+export const getPersonalizedApi = () => {
+  return HTTP.get({
+    url: '/personalized',
   })
 }

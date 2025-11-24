@@ -4,10 +4,6 @@ import downloadImage from '../../../../../../assets/img/download.png'
 import btn from '../../../../../../assets/img/banner_sprite.png'
 
 export const BannerWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  margin: 0 auto;
-
   .banner {
     height: 270px;
     display: flex;
@@ -54,30 +50,22 @@ export const BannerLeft = styled.div`
     }
   }
 `
-export const BannerRight = styled.div`
-  width: 254px;
-  height: 270px;
-`
-
-export const BannerRightLink = styled.a.attrs({
+export const BannerRight = styled.a.attrs({
   href: 'https://music.163.com/#/download',
-  target: '_blank'
+  target: '_blank',
 })`
-display: block;
   width: 254px;
   height: 270px;
   background: url(${downloadImage});
 `
 
 export const BannerControl = styled.div`
-  width: 1000px;
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
   height: 63px;
-  margin: auto;
 
   .btn {
     position: absolute;
@@ -93,12 +81,17 @@ export const BannerControl = styled.div`
   }
 
   .left {
-    left: -38px;
+    left: -68px;
     background-position: 0 -360px;
   }
 
   .right {
-    right: -38px;
+    right: -68px;
     background-position: 0 -508px;
   }
 `
+
+export const BannerRightLink = styled.a.attrs({
+  href: 'https://music.163.com/#/download',
+  target: '_blank',
+})
