@@ -12,8 +12,11 @@ export const RecommendWrapper = styled.div`
     }
 
     > .right {
-      margin-left: 1px;
-      width: 250px;
+      width: 250px; /* 设定容器宽度 */
+      background-color: white;
+      padding: 0 10px;
+      font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
   }
 `

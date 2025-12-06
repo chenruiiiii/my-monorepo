@@ -1,5 +1,8 @@
-import React, { memo } from "react"
-import type { ReactNode } from "React"
+import React, { memo } from 'react'
+import type { ReactNode } from 'React'
+import { ArtistWrapper } from './style'
+import SingerCategory from './c-cpns/singer-category'
+import SingerSortList from './c-cpns/singer-sort-list'
 
 interface IProps {
   children?: ReactNode
@@ -7,8 +10,11 @@ interface IProps {
 
 const Artist: React.FC<IProps> = () => {
   return (
-    <div>
-      <div>Artist</div>
+    <div className="wrap-v2">
+      <ArtistWrapper>
+        <SingerCategory></SingerCategory>
+        <SingerSortList />
+      </ArtistWrapper>
     </div>
   )
 }

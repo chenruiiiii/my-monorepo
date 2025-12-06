@@ -6,6 +6,10 @@ import TopBanner from './c-cnps/top-banner'
 import { RecommendWrapper } from './style'
 import HotRecommend from './c-cnps/hot-recommend'
 import Personalized from './c-cnps/personalized'
+import NewAlbum from './c-cnps/new-album'
+import Ranking from './c-cnps/ranking'
+import ResidentSingers from './c-cnps/resident-singers'
+import HotStreamer from './c-cnps/hot-streamer'
 
 interface IProps {
   children?: ReactNode
@@ -24,8 +28,13 @@ const Recommend: React.FC<IProps> = () => {
         <div className="left">
           <HotRecommend></HotRecommend>
           <Personalized></Personalized>
+          <NewAlbum></NewAlbum>
+          <Ranking></Ranking>
         </div>
-        <div className="right">right</div>
+        <div className="right">
+          <ResidentSingers></ResidentSingers>
+          <HotStreamer></HotStreamer>
+        </div>
       </div>
     </RecommendWrapper>
   )

@@ -12,3 +12,10 @@ export interface HotRecommendItem {
   viewCount: string
   title?: string
 }
+
+export interface NewAlbum {
+  id: string
+  artist: string
+  cover: string
+  title: string
+}

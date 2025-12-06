@@ -1,15 +1,61 @@
-import React, { memo } from "react"
-import type { ReactNode } from "React"
+import React, { memo, useState } from 'react'
+import type { ReactNode } from 'React'
+import { SongsWrapper } from './style'
+import AreaHeaderV4 from '@/components/area-header-v4'
+import { Button, Select } from 'antd'
+import Category from './c-cpns/category'
+import SongItem from '@/components/SongItem'
+import { HotRecommendItem } from '../recommend/types'
 
 interface IProps {
   children?: ReactNode
 }
 
 const Songs: React.FC<IProps> = () => {
+  const songsList: HotRecommendItem[] = [
+    {
+      id: '1',
+      img: '',
+      type: '电台节目',
+      viewCount: '3333',
+      description: 'description',
+      title: 'title',
+    },
+  ]
+  const [isShowCategory, setIsShowCategory] = useState(false)
+  const handlePropagation = (e: React.MouseEvent) => {
+    // e.stopPropagation()
+    setIsShowCategory(false)
+  }
   return (
-    <div>
-      <div>Songs</div>
-    </div>
+    <SongsWrapper>
+      <div className="playlist-page-container">
+        <div className="playlist-header">
+          <div className="header-left" onClick={() => handlePropagation}>
+            {isShowCategory && <Category />}
+            <h2 className="title">全部</h2>
+            <button
+              className="category-selector"
+              onClick={() => setIsShowCategory(!isShowCategory)}
+            >
+              选择分类 ∨
+            </button>
+          </div>
+          <div className="header-right">
+            <a href="#" className="hot-button">
+              热门
+            </a>
+          </div>
+        </div>
+
+        <div className="playlist-grid">
+          {songsList &&
+            songsList.map((item: any, index: number) => (
+              <SongItem IInfo={item} key={index}></SongItem>
+            ))}
+        </div>
+      </div>
+    </SongsWrapper>
   )
 }
 

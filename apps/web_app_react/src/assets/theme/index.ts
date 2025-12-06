@@ -1,10 +1,13 @@
 const theme = {
   color: {
-    primary: '#C20C0C',
+    theme: '#C20C0C',
     secondary: '',
     white: '#fff',
+    whiteBg: '#f2f2f2',
   },
-  size: {},
+  size: {
+    fontSmall: '12px',
+  },
   borderRadius: {
     small: '5px',
     middle: '10px',

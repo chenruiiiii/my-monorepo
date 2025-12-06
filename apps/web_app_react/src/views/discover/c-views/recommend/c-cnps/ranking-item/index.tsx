@@ -1,0 +1,69 @@
+import React, { memo } from 'react'
+import type { ReactNode } from 'react'
+import { RankCard, StyledListItem } from '../ranking/style'
+import { List, Space, Typography } from 'antd'
+import { FolderAddOutlined, PlayCircleOutlined, PlusSquareOutlined } from '@ant-design/icons'
+import Paragraph from 'antd/es/skeleton/Paragraph'
+import { RankingItemWrapper } from './style'
+
+interface IProps {
+  children?: ReactNode
+  title: string
+  cover: string
+  data: any[]
+}
+
+const RankColumn: React.FC<IProps> = (props) => {
+  const { Paragraph, Text } = Typography
+  const { title, cover, data } = props
+  return (
+    <RankingItemWrapper>
+      <RankCard>
+        {/* 榜单头部：封面 + 按钮 */}
+        <div className="rank-header">
+          <div className="rank-cover">
+            <img src={cover} alt={title} />
+            <div className="mask" />
+          </div>
+          <div className="rank-info">
+            <h3>{title}</h3>
+            <Space size={8}>
+              <PlayCircleOutlined className="icon-btn play" />
+              <FolderAddOutlined className="icon-btn fav" />
+            </Space>
+          </div>
+        </div>
+
+        {/* 榜单列表 */}
+        <List
+          size="small"
+          dataSource={data}
+          split={false}
+          renderItem={(item, index) => (
+            <StyledListItem $isEven={index % 2 !== 0}>
+              <div className="rank-num">
+                <span className={item.rank <= 3 ? 'top-three' : ''}>{item.rank}</span>
+              </div>
+              <div className="song-name">
+                <Paragraph ellipsis={{ rows: 1 }} style={{ margin: 0, fontSize: '12px' }}>
+                  {item.title}
+                </Paragraph>
+              </div>
+              <div className="hover-actions">
+                {/* 鼠标悬浮时显示的操作图标 */}
+                <PlayCircleOutlined className="action-icon" />
+                <PlusSquareOutlined className="action-icon" />
+                <FolderAddOutlined className="action-icon" />
+              </div>
+            </StyledListItem>
+          )}
+        />
+        <div className="rank-footer">
+          <a href="#!">查看全部 &gt;</a>
+        </div>
+      </RankCard>
+    </RankingItemWrapper>
+  )
+}
+
+export default memo(RankColumn)

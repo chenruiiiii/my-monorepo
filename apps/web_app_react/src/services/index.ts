@@ -7,10 +7,10 @@ export const HTTP = new MyRequest({
   timeout: TIME_OUT,
   interceptors: {
     requestInterceptor: (config) => {
-      const token = localCache.getItem('token')
-      if (config.headers && token) {
-        config.headers.Authorization = `Bearer ${token}`
-      }
+      // const token = localCache.getItem('token')
+      // if (config.headers && token) {
+      //   config.headers.Authorization = `Bearer ${token}`
+      // }
       return config
     },
     requestInterceptorCatch: (err) => {

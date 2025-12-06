@@ -3,7 +3,7 @@ import React, { memo } from 'react'
 import type { ReactNode } from 'react'
 import { MenuItemWrapper } from './style'
 import { handleViewCount } from '@/utils/handleViewCount'
-import { Tag } from 'antd'
+import { Avatar, Tag } from 'antd'
 
 interface IProps {
   children?: ReactNode
@@ -15,7 +15,7 @@ const SongItem: React.FC<IProps> = (props) => {
   return (
     <MenuItemWrapper>
       <div className="top">
-        <img src={img} alt={description} />
+        {img ? <img src={img} alt={description} /> : <Avatar size={140} />}
         <div className="cover sprite_cover">
           <div className="info sprite_cover">
             <span>

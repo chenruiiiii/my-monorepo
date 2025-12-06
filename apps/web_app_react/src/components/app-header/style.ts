@@ -72,6 +72,21 @@ export const HeaderLeft = styled.div`
         transform: translate(-50%, 0);
         background-position: -226px 0;
       }
+
+      .active .triangle::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-left: 5px solid ${(props) => props.theme.color.theme};
+        border-top: 5px solid #000000;
+        border-right: 5px solid #000000;
+        border-bottom: 5px solid #000000;
+        transform: translateX(-50%) rotate(-90deg);
+        background-color: ${(props) => props.theme.color.theme};
+      }
     }
   }
 `

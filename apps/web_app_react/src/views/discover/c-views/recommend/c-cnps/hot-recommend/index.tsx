@@ -4,6 +4,7 @@ import { RecommendWrapper } from './style'
 import AreaHeaderV1 from '@/components/area-header-v1'
 import { useAppSelector } from '@/stores'
 import SongItem from '@/components/SongItem'
+import MyEmpty from '@/components/my-empty'
 
 interface IProps {
   children?: ReactNode
@@ -22,9 +23,13 @@ const HotRecommend: React.FC<IProps> = () => {
         keywords={['华语', '流行', '摇滚', '民谣', '电子']}
       />
       <div className="recommend-list">
-        {hotRecommendList.map((item) => {
-          return <SongItem IInfo={item} key={item.id}></SongItem>
-        })}
+        {hotRecommendList && hotRecommendList.length > 0 ? (
+          hotRecommendList.map((item) => {
+            return <SongItem IInfo={item} key={item.id}></SongItem>
+          })
+        ) : (
+          <MyEmpty />
+        )}
       </div>
     </RecommendWrapper>
   )

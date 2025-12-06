@@ -4,9 +4,10 @@ import 'styled-components'
 declare module 'styled-components' {
   export interface DefaultTheme {
     color: {
-      primary: string
+      theme: string
       secondary: string
       white: string
+      whiteBg: string
     }
     size: any
     borderRadius: {

@@ -4,6 +4,8 @@ import { PersonalizedWrapper } from './style'
 import AreaHeaderV1 from '@/components/area-header-v1'
 import { useAppSelector } from '@/stores'
 import SongItem from '@/components/SongItem'
+import { Empty } from 'antd'
+import MyEmpty from '@/components/my-empty'
 
 interface IProps {
   children?: ReactNode
@@ -23,7 +25,7 @@ const PersonalizedRecommend: React.FC<IProps> = () => {
   })
   return (
     <PersonalizedWrapper>
-      <AreaHeaderV1 title="个性化推荐" moreLink="/discover/recommend"></AreaHeaderV1>
+      <AreaHeaderV1 title="个性化推荐" moreLink="/discover"></AreaHeaderV1>
       <div className="personalized-list">
         <div className="left">
           <div className="upper">
@@ -36,10 +38,13 @@ const PersonalizedRecommend: React.FC<IProps> = () => {
           </div>
         </div>
         <div className="right">
-          {personalizedList &&
+          {personalizedList && personalizedList.length > 0 ? (
             personalizedList.map((item) => {
               return <SongItem IInfo={item} key={item.id}></SongItem>
-            })}
+            })
+          ) : (
+            <MyEmpty />
+          )}
         </div>
       </div>
     </PersonalizedWrapper>

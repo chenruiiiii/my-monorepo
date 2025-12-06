@@ -3,7 +3,7 @@ import styled from 'styled-components'
 export const NavWrapper = styled.div`
   height: 30px;
   color: #fff;
-  background-color: #C20C0C;
+  background-color: #c20c0c;
 
   .nav {
     display: flex;
@@ -17,7 +17,7 @@ export const NavWrapper = styled.div`
         height: 20px;
         line-height: 20px;
         padding: 0 13px;
-        margin: 7px 17px 0;
+        margin: 4px 17px 0;
         color: #fff;
         font-size: 12px;
 

@@ -2,9 +2,10 @@ import { shallowEqualApp, useAppSelector } from '@/stores'
 import React, { memo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { BannerControl, BannerLeft, BannerRight, BannerRightLink, BannerWrapper } from './style'
-import { Carousel } from 'antd'
+import { Carousel, Empty } from 'antd'
 import classNames from 'classnames'
 import { CarouselRef } from 'antd/es/carousel'
+import MyEmpty from '@/components/my-empty'
 
 interface IProps {
   children?: ReactNode
@@ -56,26 +57,31 @@ const TopBanner: React.FC<IProps> = () => {
             beforeChange={handleBeforeChange}
             afterChange={handleAfterChange}
           >
-            {banners.map((item) => {
-              return (
-                <div className="banner-item" key={item.id}>
-                  <img className="image" src={item.img} alt={item.title} />
-                </div>
-              )
-            })}
+            {banners && banners.length > 0 ? (
+              banners.map((item) => {
+                return (
+                  <div className="banner-item" key={item.id}>
+                    <img className="image" src={item.img} alt={item.title} />
+                  </div>
+                )
+              })
+            ) : (
+              <MyEmpty />
+            )}
           </Carousel>
           <ul className="dots">
-            {banners.map((item, index) => {
-              return (
-                <li key={index}>
-                  <span
-                    className={classNames('item', {
-                      active: index === currentIndex,
-                    })}
-                  ></span>
-                </li>
-              )
-            })}
+            {banners &&
+              banners.map((item, index) => {
+                return (
+                  <li key={index}>
+                    <span
+                      className={classNames('item', {
+                        active: index === currentIndex,
+                      })}
+                    ></span>
+                  </li>
+                )
+              })}
           </ul>
         </BannerLeft>
         <BannerRight>{/* <BannerRightLink></BannerRightLink> */}</BannerRight>

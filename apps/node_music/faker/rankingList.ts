@@ -1,0 +1,170 @@
+const mongoose = require('mongoose')
+const { faker } = require('@faker-js/faker')
+
+// ================= 配置区域 =================
+const DB_NAME = 'react_music'
+const DB_URL = `mongodb://127.0.0.1:27017/${DB_NAME}`
+const SONGS_PER_LIST = 100 // 每个榜单生成的歌曲数量
+
+// ================= Schema 定义 =================
+
+/**
+ * 1. 榜单分类 Schema
+ * 注意：为了保持数据库性能，通常不建议在这里直接嵌套 [RankingListSchema] 数组。
+ * 我们使用 ranking_type_id 在子表中进行关联。
+ */
+const RankingListTypeSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  // list: [RankingListSchema], // 暂时注释掉，避免数据冗余和嵌套过深，建议使用查询关联
+})
+
+/**
+ * 2. 榜单详情 Schema
+ */
+const RankingListSchema = new mongoose.Schema({
+  ranking_type_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'RankingListType',
+    required: true, // 确保每个榜单都归属于一个分类
+  },
+  name: { type: String, required: true },
+  img: { type: String, required: true },
+  singer_name: { type: String, required: true },
+  song_time: { type: String, required: true },
+  update_time: { type: Date, required: true },
+  add_account: { type: Number, required: true },
+  share_account: { type: Number, required: true },
+  download_link: { type: String, required: true },
+  comments_account: { type: Number, required: true },
+})
+
+/**
+ * 3. 歌曲详情 Schema
+ */
+const RankingItemSchema = new mongoose.Schema({
+  ranking_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'RankingList',
+    required: true,
+  },
+  name: { type: String, required: true },
+  img: { type: String, required: true },
+  singer_name: { type: String, required: true },
+  song_time: { type: String, required: true },
+})
+
+// ================= Model 创建 =================
+const RankingListType = mongoose.model('RankingListType', RankingListTypeSchema)
+const RankingList = mongoose.model('RankingList', RankingListSchema)
+const RankingItem = mongoose.model('RankingItem', RankingItemSchema)
+
+// ================= 辅助函数 =================
+
+// 生成随机时长 "03:45"
+function getRandomTime() {
+  const min = Math.floor(Math.random() * 5) + 2
+  const sec = Math.floor(Math.random() * 60)
+    .toString()
+    .padStart(2, '0')
+  return `0${min}:${sec}`
+}
+
+// ================= 主逻辑脚本 =================
+
+async function seed() {
+  try {
+    // 1. 连接数据库
+    await mongoose.connect(DB_URL)
+    console.log(`✅ 成功连接到数据库: ${DB_NAME}`)
+
+    // 2. 清空旧数据
+    await RankingListType.deleteMany({})
+    await RankingList.deleteMany({})
+    await RankingItem.deleteMany({})
+    console.log('🗑  旧数据已清空')
+
+    // 3. 创建分类 (RankingListType)
+    console.log('🔨 创建榜单分类...')
+    const typeCloud = await RankingListType.create({ name: '云音乐特色榜' })
+    const typeGlobal = await RankingListType.create({ name: '全球媒体榜' })
+
+    // 4. 生成榜单数据 (RankingList)
+    const listDocs = []
+
+    // --- 4.1 云音乐特色榜 (4个) ---
+    const cloudNames = ['云音乐飙升榜', '云音乐新歌榜', '网易原创歌曲榜', '云音乐热歌榜']
+
+    for (const name of cloudNames) {
+      listDocs.push({
+        ranking_type_id: typeCloud._id, // 关联ID
+        name: name,
+        img: faker.image.urlLoremFlickr({ category: 'abstract', width: 300, height: 300 }),
+        singer_name: '群星', // 榜单本身无歌手，填默认值
+        song_time: '00:00', // 榜单本身无时长，填默认值
+        update_time: faker.date.recent(),
+        add_account: faker.number.int({ min: 1000, max: 99999 }),
+        share_account: faker.number.int({ min: 100, max: 5000 }),
+        download_link: faker.internet.url(),
+        comments_account: faker.number.int({ min: 50, max: 2000 }),
+      })
+    }
+
+    // --- 4.2 全球媒体榜 (30个) ---
+    for (let i = 1; i <= 30; i++) {
+      listDocs.push({
+        ranking_type_id: typeGlobal._id, // 关联ID
+        name: `全球媒体榜 Vol.${i} (${faker.location.country()})`,
+        img: faker.image.urlLoremFlickr({ category: 'music', width: 300, height: 300 }),
+        singer_name: 'Various Artists',
+        song_time: '00:00',
+        update_time: faker.date.recent(),
+        add_account: faker.number.int({ min: 500, max: 50000 }),
+        share_account: faker.number.int({ min: 10, max: 1000 }),
+        download_link: faker.internet.url(),
+        comments_account: faker.number.int({ min: 10, max: 500 }),
+      })
+    }
+
+    // 批量插入所有榜单
+    // 注意：insertMany 返回的数组包含带有 _id 的完整文档
+    const createdLists = await RankingList.insertMany(listDocs)
+    console.log(`✅ 已生成 ${createdLists.length} 个榜单`)
+
+    // 5. 生成歌曲数据 (RankingItem)
+    console.log(`🎵 正在为每个榜单生成 ${SONGS_PER_LIST} 首歌曲...`)
+
+    const allSongs = []
+
+    // 遍历刚才创建的所有榜单
+    for (const list of createdLists) {
+      for (let i = 0; i < SONGS_PER_LIST; i++) {
+        allSongs.push({
+          ranking_id: list._id, // 核心：将歌曲关联到对应的榜单
+          name: faker.music.songName(),
+          img: faker.image.urlLoremFlickr({ category: 'singer', width: 200, height: 200 }),
+          singer_name: faker.person.fullName(),
+          song_time: getRandomTime(),
+        })
+      }
+    }
+
+    // 6. 批量插入歌曲 (分批写入以防止内存溢出，虽然 3400 条一次性写入也没问题)
+    if (allSongs.length > 0) {
+      await RankingItem.insertMany(allSongs)
+    }
+
+    console.log(`🎉 脚本执行完毕！`)
+    console.log(`📊 统计:`)
+    console.log(`- 榜单分类: 2`)
+    console.log(`- 榜单总数: ${createdLists.length}`)
+    console.log(`- 歌曲总数: ${allSongs.length}`)
+  } catch (error) {
+    console.error('❌ 发生错误:', error)
+  } finally {
+    await mongoose.disconnect()
+    console.log('👋 数据库连接已断开')
+  }
+}
+
+// 运行
+seed()
