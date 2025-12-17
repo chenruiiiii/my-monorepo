@@ -3,12 +3,14 @@ import { shallowEqual, TypedUseSelectorHook, useDispatch, useSelector } from 're
 import counterReducer from './modules/counter'
 import authReducer from './modules/auth'
 import recommendReducer from '@/views/discover/c-views/recommend/store/recommend'
+import playerReducer from './modules/player'
 
 const store = configureStore({
   reducer: {
     counter: counterReducer,
     recommend: recommendReducer,
     auth: authReducer,
+    player: playerReducer,
   },
 })
 

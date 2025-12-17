@@ -279,9 +279,9 @@ export const LoginModalWrapper = styled.div`
     display: flex;
     align-items: center;
   }
-  .social-list li:hover {
+  /* .social-list li:hover {
     text-decoration: underline;
-  }
+  } */
   /* agree checkbox */
   .agree {
     margin-top: 10px;
@@ -305,19 +305,25 @@ export const LoginModalWrapper = styled.div`
     margin-right: 10px;
     border-radius: 50%;
     background: #eee; /* 雪碧图占位 */
+    color: #fff;
+  }
+  .social-list li span {
+    display: inline-block;
+    padding: 0 10px;
+    border-radius: 20px;
+    text-align: center;
   }
   .icon-wx {
-    background-color: #55c361;
+    color: #55c361;
   }
   .icon-qq {
-    background-color: #5ab5e8;
+    color: #5ab5e8;
   }
   .icon-wb {
-    background-color: #ea5d5c;
+    color: #ea5d5c;
   }
   .icon-mail {
-    background-color: #fff;
-    border: 1px solid #ccc;
+    color: #dd6352;
     box-sizing: border-box;
   }
 
@@ -383,30 +389,36 @@ export const LoginModalWrapper = styled.div`
    模式 3: 邮箱登录页 (Email View) - 对应图片 image_5216d8
    ========================================= */
   .login-email-view {
-    width: 220px;
+    width: 70%;
     margin: 0 auto; /* 居中一个小表单 */
   }
 
   .input-group {
     margin-bottom: 10px;
   }
+  .input-group:nth-child(2) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+  }
   .input-group input {
     width: 100%;
-    height: 30px;
-    border: 1px solid #cdcdcd;
+    height: 45px;
+    border: 1px solid #e5e5e5;
     border-radius: 2px;
-    padding: 0 8px;
+    padding: 0 15px;
     box-sizing: border-box;
-    font-size: 12px;
+    font-size: 13px;
+    border-radius: 20px;
   }
 
   .btn-red-block {
     width: 100%;
-    height: 36px;
+    height: 38px;
     background: #da4545; /* 鲜艳的红色 */
     color: #fff;
     border: none;
-    border-radius: 2px;
+    border-radius: 15px;
     font-size: 14px;
     cursor: pointer;
     margin-top: 10px;
@@ -414,7 +426,9 @@ export const LoginModalWrapper = styled.div`
   .btn-red-block:hover {
     background: #c72e2e;
   }
-
+  input + .btn-red-block {
+    margin-top: 3px;
+  }
   .email-footer {
     display: flex;
     justify-content: space-between;

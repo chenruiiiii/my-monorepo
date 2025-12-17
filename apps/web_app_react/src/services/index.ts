@@ -7,7 +7,7 @@ export const HTTP = new MyRequest({
   timeout: TIME_OUT,
   interceptors: {
     requestInterceptor: (config) => {
-      // const token = localCache.getItem('token')
+      // const token = localCache.getOne('token')
       // if (config.headers && token) {
       //   config.headers.Authorization = `Bearer ${token}`
       // }

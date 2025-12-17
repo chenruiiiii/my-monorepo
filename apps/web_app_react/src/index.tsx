@@ -3,6 +3,7 @@ import App from './App'
 import './assets/styles/common.less'
 import './assets/styles/reset.less'
 import './assets/styles/var.less'
+import './assets/font/test.less'
 // 重置样式 normalize.css
 import 'normalize.css'
 import { Provider } from 'react-redux'

@@ -3,8 +3,8 @@ import { Router } from 'express'
 const router = Router()
 import banners from '../mock/banners.json'
 import Mock from 'mockjs'
-import { getData } from '@/db/utils'
-import { RankingListModel } from '@/db/modules/ranking'
+import { getData } from '../db/utils'
+import { RankingListModel } from '../db/modules/ranking'
 
 /*** 
   @description 获取轮播图数据

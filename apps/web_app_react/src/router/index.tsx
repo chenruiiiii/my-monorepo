@@ -10,6 +10,7 @@ const Ranking = lazy(() => import('../views/discover/c-views/ranking/index'))
 const Djradio = lazy(() => import('../views/discover/c-views/djradio/index'))
 const Artist = lazy(() => import('../views/discover/c-views/artist/index'))
 const Album = lazy(() => import('../views/discover/c-views/album/index'))
+const Song = lazy(()=> import('../views/discover/c-views/song/index'))
 
 const routes: RouteObject[] = [
   {
@@ -48,6 +49,10 @@ const routes: RouteObject[] = [
         path: '/discover/album',
         element: <Album />,
       },
+      {
+        path: '/discover/song/:id',
+        element: <Song/>,
+      }
     ],
   },
   {

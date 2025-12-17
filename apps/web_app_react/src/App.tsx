@@ -4,6 +4,7 @@ import routes from './router/index'
 import AppHeader from './components/app-header'
 import AppFooter from './components/app-footer'
 import BackToTop from './components/back-to-top'
+import Player from './components/player'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       </Suspense>
       <AppFooter />
       {/* <BackToTop></BackToTop> */}
+      <Player></Player>
     </div>
   )
 }

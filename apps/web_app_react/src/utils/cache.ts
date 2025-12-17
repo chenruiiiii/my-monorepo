@@ -1,34 +1,35 @@
 enum CacheType {
   local = 'local',
-  session = 'session'
+  session = 'session',
 }
 
 class MyCache {
-  storage: Storage;
+  storage: Storage
 
   constructor(type: CacheType) {
-    this.storage = type === CacheType.local ? localStorage : sessionStorage;
+    this.storage = type === CacheType.local ? localStorage : sessionStorage
   }
 
-  getItem(key: string) {
-    const value = this.storage.getItem(key);
+  getOne(key: string) {
+    const value = this.storage.getItem(key)
     if (value) {
       return JSON.parse(value)
     }
+    return null
   }
 
-  setCache(key: string, value: any) {
-    this.storage.setItem(key, JSON.stringify(value));
+  setOne(key: string, value: any) {
+    this.storage.setItem(key, JSON.stringify(value))
   }
 
-  deleteCache(key: string) {
-    this.storage.deleteItem(key);
+  deleteOne(key: string) {
+    this.storage.removeItem(key)
   }
 
-  clearCache() {
-    this.storage.clear();
+  clearOnes() {
+    this.storage.clear()
   }
 }
 
-export const localCache = new MyCache(CacheType.local);
-export const sessionCache = new MyCache(CacheType.session);
+export const localCache = new MyCache(CacheType.local)
+export const sessionCache = new MyCache(CacheType.session)
