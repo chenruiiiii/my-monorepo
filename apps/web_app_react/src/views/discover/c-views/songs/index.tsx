@@ -1,27 +1,27 @@
-import React, { memo, useState } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import type { ReactNode } from 'React'
 import { SongsWrapper } from './style'
-import AreaHeaderV4 from '@/components/area-header-v4'
-import { Button, Select } from 'antd'
+// import AreaHeaderV4 from '@/components/area-header-v4'
+// import { Button, Select } from 'antd'
 import Category from './c-cpns/category'
 import SongItem from '@/components/SongItem'
-import { HotRecommendItem } from '../recommend/types'
+import { useAppDispatch, useAppSelector } from '@/stores'
+import { fetchSongsDataAction } from './store/songs'
+import MyEmpty from '@/components/my-empty'
 
 interface IProps {
   children?: ReactNode
 }
 
 const Songs: React.FC<IProps> = () => {
-  const songsList: HotRecommendItem[] = [
-    {
-      id: '1',
-      img: '',
-      type: '电台节目',
-      viewCount: '3333',
-      description: 'description',
-      title: 'title',
-    },
-  ]
+  const dispatch = useAppDispatch()
+  const { songsList } = useAppSelector((state) => ({
+    songsList: state.songs.songsList,
+  }))
+
+  useEffect(() => {
+    dispatch(fetchSongsDataAction())
+  }, [dispatch])
   const [isShowCategory, setIsShowCategory] = useState(false)
   const handlePropagation = (e: React.MouseEvent) => {
     // e.stopPropagation()
@@ -49,10 +49,13 @@ const Songs: React.FC<IProps> = () => {
         </div>
 
         <div className="playlist-grid">
-          {songsList &&
-            songsList.map((item: any, index: number) => (
+          {songsList &&songsList.length>0?
+            (songsList.map((item: any, index: number) => (
               <SongItem IInfo={item} key={index}></SongItem>
-            ))}
+            ))
+          )
+            :<MyEmpty/>
+          }
         </div>
       </div>
     </SongsWrapper>

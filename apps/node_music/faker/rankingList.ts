@@ -8,24 +8,15 @@ const SONGS_PER_LIST = 100 // 每个榜单生成的歌曲数量
 
 // ================= Schema 定义 =================
 
-/**
- * 1. 榜单分类 Schema
- * 注意：为了保持数据库性能，通常不建议在这里直接嵌套 [RankingListSchema] 数组。
- * 我们使用 ranking_type_id 在子表中进行关联。
- */
 const RankingListTypeSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  // list: [RankingListSchema], // 暂时注释掉，避免数据冗余和嵌套过深，建议使用查询关联
 })
 
-/**
- * 2. 榜单详情 Schema
- */
 const RankingListSchema = new mongoose.Schema({
   ranking_type_id: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'RankingListType',
-    required: true, // 确保每个榜单都归属于一个分类
+    required: true,
   },
   name: { type: String, required: true },
   img: { type: String, required: true },
@@ -38,9 +29,6 @@ const RankingListSchema = new mongoose.Schema({
   comments_account: { type: Number, required: true },
 })
 
-/**
- * 3. 歌曲详情 Schema
- */
 const RankingItemSchema = new mongoose.Schema({
   ranking_id: {
     type: mongoose.Schema.Types.ObjectId,
@@ -60,7 +48,6 @@ const RankingItem = mongoose.model('RankingItem', RankingItemSchema)
 
 // ================= 辅助函数 =================
 
-// 生成随机时长 "03:45"
 function getRandomTime() {
   const min = Math.floor(Math.random() * 5) + 2
   const sec = Math.floor(Math.random() * 60)
@@ -91,16 +78,15 @@ async function seed() {
     // 4. 生成榜单数据 (RankingList)
     const listDocs = []
 
-    // --- 4.1 云音乐特色榜 (4个) ---
+    // --- 4.1 云音乐特色榜 (固定 4 个) ---
     const cloudNames = ['云音乐飙升榜', '云音乐新歌榜', '网易原创歌曲榜', '云音乐热歌榜']
-
     for (const name of cloudNames) {
       listDocs.push({
-        ranking_type_id: typeCloud._id, // 关联ID
+        ranking_type_id: typeCloud._id,
         name: name,
         img: faker.image.urlLoremFlickr({ category: 'abstract', width: 300, height: 300 }),
-        singer_name: '群星', // 榜单本身无歌手，填默认值
-        song_time: '00:00', // 榜单本身无时长，填默认值
+        singer_name: '群星',
+        song_time: '00:00',
         update_time: faker.date.recent(),
         add_account: faker.number.int({ min: 1000, max: 99999 }),
         share_account: faker.number.int({ min: 100, max: 5000 }),
@@ -109,10 +95,11 @@ async function seed() {
       })
     }
 
-    // --- 4.2 全球媒体榜 (30个) ---
-    for (let i = 1; i <= 30; i++) {
+    // --- 4.2 全球媒体榜 (修改为 60 个) ---
+    console.log('🔨 正在生成 60 个全球媒体榜单...')
+    for (let i = 1; i <= 60; i++) {
       listDocs.push({
-        ranking_type_id: typeGlobal._id, // 关联ID
+        ranking_type_id: typeGlobal._id,
         name: `全球媒体榜 Vol.${i} (${faker.location.country()})`,
         img: faker.image.urlLoremFlickr({ category: 'music', width: 300, height: 300 }),
         singer_name: 'Various Artists',
@@ -125,21 +112,21 @@ async function seed() {
       })
     }
 
-    // 批量插入所有榜单
-    // 注意：insertMany 返回的数组包含带有 _id 的完整文档
+    // 批量插入所有榜单 (4 + 60 = 64)
     const createdLists = await RankingList.insertMany(listDocs)
     console.log(`✅ 已生成 ${createdLists.length} 个榜单`)
 
     // 5. 生成歌曲数据 (RankingItem)
-    console.log(`🎵 正在为每个榜单生成 ${SONGS_PER_LIST} 首歌曲...`)
+    // 64 榜单 * 100 歌曲 = 6400 条数据
+    console.log(
+      `🎵 正在为每个榜单生成 ${SONGS_PER_LIST} 首歌曲 (总计 ${createdLists.length * SONGS_PER_LIST} 条)...`,
+    )
 
     const allSongs = []
-
-    // 遍历刚才创建的所有榜单
     for (const list of createdLists) {
       for (let i = 0; i < SONGS_PER_LIST; i++) {
         allSongs.push({
-          ranking_id: list._id, // 核心：将歌曲关联到对应的榜单
+          ranking_id: list._id,
           name: faker.music.songName(),
           img: faker.image.urlLoremFlickr({ category: 'singer', width: 200, height: 200 }),
           singer_name: faker.person.fullName(),
@@ -148,16 +135,21 @@ async function seed() {
       }
     }
 
-    // 6. 批量插入歌曲 (分批写入以防止内存溢出，虽然 3400 条一次性写入也没问题)
-    if (allSongs.length > 0) {
-      await RankingItem.insertMany(allSongs)
+    // 6. 批量插入歌曲 (分批插入避免内存压力)
+    const CHUNK_SIZE = 1000
+    for (let i = 0; i < allSongs.length; i += CHUNK_SIZE) {
+      const chunk = allSongs.slice(i, i + CHUNK_SIZE)
+      await RankingItem.insertMany(chunk)
+      console.log(
+        `⏳ 已写入 ${Math.min(i + CHUNK_SIZE, allSongs.length)} / ${allSongs.length} 首歌曲...`,
+      )
     }
 
-    console.log(`🎉 脚本执行完毕！`)
-    console.log(`📊 统计:`)
-    console.log(`- 榜单分类: 2`)
-    console.log(`- 榜单总数: ${createdLists.length}`)
-    console.log(`- 歌曲总数: ${allSongs.length}`)
+    console.log(`\n🎉 脚本执行完毕！`)
+    console.log(`📊 统计报告:`)
+    console.log(`- 榜单分类: 2 (云音乐特色榜 & 全球媒体榜)`)
+    console.log(`- 榜单总数: ${createdLists.length} (4 + 60)`)
+    console.log(`- 歌曲总数: ${allSongs.length} (每个榜单 100 首)`)
   } catch (error) {
     console.error('❌ 发生错误:', error)
   } finally {
@@ -166,5 +158,4 @@ async function seed() {
   }
 }
 
-// 运行
 seed()

@@ -22,9 +22,9 @@ export const HeaderLeft = styled.div`
 
   .logo {
     display: block;
-    width: 176px;
+    width: 191px;
     height: 70px;
-    background-position: 0 0;
+    background-position: 40px 0;
     text-indent: -9999px;
   }
 

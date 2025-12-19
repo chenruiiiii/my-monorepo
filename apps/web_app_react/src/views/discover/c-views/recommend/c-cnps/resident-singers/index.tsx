@@ -47,7 +47,8 @@ const ResidentSinger: React.FC<IProps> = () => {
         )}
       </div>
       <SingerButton>
-        <Button variant="filled" color="danger" onClick={becomeSinger}>
+        <Button variant="filled" color="danger" disabled={false}>
+          {/* onClick={becomeSinger} */}
           申请成为网易音乐人
         </Button>
       </SingerButton>

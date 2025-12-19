@@ -52,12 +52,12 @@ const AppHeader: React.FC<IProps> = () => {
           </div>
         </HeaderLeft>
         <HeaderRight>
-          <Input
+          {/* <Input
             className="search"
             placeholder="音乐/视频/电台/用户"
             style={{ fontSize: '12px' }}
             prefix={<SearchOutlined />}
-          />
+          /> */}
           <span className="center" onClick={() => toCreatorCenter()}>
             创作者中心
           </span>

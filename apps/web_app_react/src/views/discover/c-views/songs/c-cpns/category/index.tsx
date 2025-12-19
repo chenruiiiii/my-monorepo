@@ -8,12 +8,15 @@ import {
   GlobalOutlined,
   SmileOutlined,
 } from '@ant-design/icons'
+import { Button } from 'antd'
+import { useNavigate } from 'react-router-dom'
 
 interface IProps {
   children?: ReactNode
 }
 
 const Category: React.FC<IProps> = () => {
+  const navigate = useNavigate()
   const categories = [
     {
       title: '语种',
@@ -100,15 +103,19 @@ const Category: React.FC<IProps> = () => {
       ],
     },
   ]
+  
   const showPopover = true
+  const handleToAllSongs = ()=>{
+    navigate('/discover/songs')
+  }
   return (
     <CategoryPopoverWrapper>
       {showPopover && (
         <div>
           <div className="popover-header">
-            <a href="#" className="all-btn">
+            <Button  variant='link' color='primary' onClick={()=>handleToAllSongs()}>
               全部风格
-            </a>
+            </Button>
           </div>
           <div className="category-list">
             {categories.map((cat, index) => (

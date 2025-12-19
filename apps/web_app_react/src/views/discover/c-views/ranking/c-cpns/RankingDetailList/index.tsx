@@ -4,65 +4,70 @@ import { DetailListWrapper } from './style'
 import AreaHeaderV4 from '@/components/area-header-v4'
 import { PlayCircleOutlined } from '@ant-design/icons'
 import { Table } from 'antd'
+import MyEmpty from '@/components/my-empty'
 
 interface IProps {
   children?: ReactNode
+  songs?: any
+  highlightCount?: string
 }
 
-const RankingDetailList: React.FC<IProps> = () => {
-  const data = [
-    {
-      key: '1',
-      rank: 1,
-      status: 'new', // new, up, down, same
-      title: '爱情的索嗨',
-      alias: '',
-      duration: '02:22',
-      singer: '广东烂仔Zaage炸鸡/广东...',
-      cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', // 仅前三名需要
-    },
-    {
-      key: '2',
-      rank: 2,
-      status: 'new',
-      title: '起舞吧 - (Dance now!)',
-      alias: '',
-      duration: '03:18',
-      singer: '十个勤天',
-      cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
-    },
-    {
-      key: '3',
-      rank: 3,
-      status: 'new',
-      title: '帧帧瞬间',
-      alias: '(2024网易云音乐年度...)',
-      duration: '02:30',
-      singer: 'Youzee Music',
-      cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
-    },
-    {
-      key: '4',
-      rank: 4,
-      status: 'down',
-      delta: 3,
-      title: 'Shower',
-      alias: '(小黄)',
-      duration: '03:31',
-      singer: 'Rapeter',
-    },
-    {
-      key: '11',
-      rank: 11,
-      status: 'up',
-      delta: 68,
-      title: '桃子',
-      alias: '',
-      duration: '03:30',
-      singer: '吴琳珂Moske',
-    },
-    // ... 更多数据可以按需添加
-  ]
+const RankingDetailList: React.FC<IProps> = (props) => {
+  const data = props.songs
+  const { highlightCount } = props
+  // const data = [
+  //   {
+  //     key: '1',
+  //     rank: 1,
+  //     status: 'new', // new, up, down, same
+  //     title: '爱情的索嗨',
+  //     alias: '',
+  //     duration: '02:22',
+  //     singer: '广东烂仔Zaage炸鸡/广东...',
+  //     cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg', // 仅前三名需要
+  //   },
+  //   {
+  //     key: '2',
+  //     rank: 2,
+  //     status: 'new',
+  //     title: '起舞吧 - (Dance now!)',
+  //     alias: '',
+  //     duration: '03:18',
+  //     singer: '十个勤天',
+  //     cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+  //   },
+  //   {
+  //     key: '3',
+  //     rank: 3,
+  //     status: 'new',
+  //     title: '帧帧瞬间',
+  //     alias: '(2024网易云音乐年度...)',
+  //     duration: '02:30',
+  //     singer: 'Youzee Music',
+  //     cover: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+  //   },
+  //   {
+  //     key: '4',
+  //     rank: 4,
+  //     status: 'down',
+  //     delta: 3,
+  //     title: 'Shower',
+  //     alias: '(小黄)',
+  //     duration: '03:31',
+  //     singer: 'Rapeter',
+  //   },
+  //   {
+  //     key: '11',
+  //     rank: 11,
+  //     status: 'up',
+  //     delta: 68,
+  //     title: '桃子',
+  //     alias: '',
+  //     duration: '03:30',
+  //     singer: '吴琳珂Moske',
+  //   },
+  //   // ... 更多数据可以按需添加
+  // ]
 
   // --- 渲染辅助函数：状态图标 (NEW/箭头) ---
   const renderStatus = (record: any) => {
@@ -87,6 +92,7 @@ const RankingDetailList: React.FC<IProps> = () => {
     }
     return <span className="icon-trend same">-0</span>
   }
+  console.log('data', data)
 
   const columns = [
     {
@@ -140,28 +146,34 @@ const RankingDetailList: React.FC<IProps> = () => {
   ]
   return (
     <DetailListWrapper>
-      <AreaHeaderV4
-        title="歌曲列表"
-        leftContent="100首歌"
-        rightContent={
-          <span>
-            播放：<span className="highlight-count">6357479936</span>次
-          </span>
-        }
-      ></AreaHeaderV4>
-      <Table
-        dataSource={data}
-        columns={columns}
-        pagination={false} // 榜单通常不分页或底部加载
-        size="small"
-        rowClassName={(record, index) => {
-          // 模拟斑马纹：前三名特殊高度，后面偶数行灰色背景
-          let className = index % 2 !== 0 ? 'bg-grey' : ''
-          if (record.rank <= 3) className += ' row-top-three'
-          return className
-        }}
-        className="netease-rank-table"
-      />
+      {data ? (
+        <>
+          <AreaHeaderV4
+            title="歌曲列表"
+            leftContent="100首歌"
+            rightContent={
+              <span>
+                播放：<span className="highlight-count">{highlightCount}</span>次
+              </span>
+            }
+          ></AreaHeaderV4>
+          <Table
+            dataSource={data}
+            columns={columns}
+            pagination={false} // 榜单通常不分页或底部加载
+            size="small"
+            rowClassName={(record, index) => {
+              // 模拟斑马纹：前三名特殊高度，后面偶数行灰色背景
+              let className = index % 2 !== 0 ? 'bg-grey' : ''
+              if (record.rank <= 3) className += ' row-top-three'
+              return className
+            }}
+            className="netease-rank-table"
+          />
+        </>
+      ) : (
+        <MyEmpty />
+      )}
     </DetailListWrapper>
   )
 }

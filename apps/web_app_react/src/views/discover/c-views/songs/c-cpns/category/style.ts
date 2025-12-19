@@ -39,12 +39,12 @@ export const CategoryPopoverWrapper = styled.div`
 
     .all-btn {
       display: inline-block;
-      width: 75px;
+      width: 90px;
       height: 26px;
       line-height: 26px;
       text-align: center;
       background: #fcfcfc;
-      border: 1px solid #ccc;
+      border: 1px solid #000;
       border-radius: 3px;
       font-size: 12px;
       color: #333;

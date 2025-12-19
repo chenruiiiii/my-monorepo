@@ -3,18 +3,27 @@ import type { ReactNode } from 'react'
 import { RankingDetailWrapper } from './style'
 import RankingDetailTitle from '../RankingDetailTitle'
 import RankingDetailList from '../RankingDetailList'
-import MyCommentArea from '@/components/my-comment-input'
+import { useAppSelector } from '@/stores'
 
 interface IProps {
   children?: ReactNode
 }
 
 const RankingDetail: React.FC<IProps> = () => {
+  const { rankingDetail } = useAppSelector((state) => {
+    return {
+      rankingDetail: state.ranking.rankingDetail,
+    }
+  })
+
   return (
     <RankingDetailWrapper>
-      <RankingDetailTitle></RankingDetailTitle>
-      <RankingDetailList></RankingDetailList>
-      <MyCommentArea></MyCommentArea>
+      <RankingDetailTitle titleInfo={rankingDetail}></RankingDetailTitle>
+      <RankingDetailList
+        highlightCount={rankingDetail?.stats.collection}
+        songs={rankingDetail?.songList}
+      ></RankingDetailList>
+      {/* <MyCommentArea></MyCommentArea> */}
     </RankingDetailWrapper>
   )
 }

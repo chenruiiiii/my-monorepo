@@ -4,6 +4,8 @@ import counterReducer from './modules/counter'
 import authReducer from './modules/auth'
 import recommendReducer from '@/views/discover/c-views/recommend/store/recommend'
 import playerReducer from './modules/player'
+import rankingReducer from '@/views/discover/c-views/ranking/store/ranking'
+import songsReducer from '@/views/discover/c-views/songs/store/songs'
 
 const store = configureStore({
   reducer: {
@@ -11,6 +13,8 @@ const store = configureStore({
     recommend: recommendReducer,
     auth: authReducer,
     player: playerReducer,
+    ranking: rankingReducer,
+    songs: songsReducer
   },
 })
 
