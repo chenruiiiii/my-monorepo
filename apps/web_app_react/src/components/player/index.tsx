@@ -29,7 +29,7 @@ interface IProps {
 }
 
 const Player: React.FC<IProps> = () => {
-  const [isShow,setIsShow] = useState(true)
+  const [isShow, setIsShow] = useState(true)
   const [showPlaylist, setShowPlaylist] = useState(false)
   const [volume, setVolume] = useState(60)
   const [progress, setProgress] = useState(35)
@@ -73,11 +73,12 @@ const Player: React.FC<IProps> = () => {
   }
   // 歌词
   const toCheckLyrics = (id: string) => {
-    navigate(`/discover/song/${id}`)
+    navigate(`/discover/song`)
   }
 
   return (
-    <PlayerWrapper ref={playerRef}
+    <PlayerWrapper
+      ref={playerRef}
       // onMouseEnter={() => setIsShow(true)}
       // onMouseLeave={()=>setIsShow(false)}
     >
@@ -92,10 +93,13 @@ const Player: React.FC<IProps> = () => {
               <div className="btn btn-play">{isPlaying ? '⏸' : '▶'}</div>
               <div className="btn">{'⏭'}</div>
             </div>
-            <div className="cover" onClick={()=>toCheckLyrics(currentSong!.id)}>
+            <div className="cover" onClick={() => toCheckLyrics(currentSong?.id?.toString() ?? '')}>
               {/* 这里可以替换为真实的封面地址 */}
               <img
-                src={currentSong?.coverUrl ?? 'http://p4.music.126.net/5guhqPBTcIrrhLBotgaT6w==/109951170048511751.jpg?param=34y34'}
+                src={
+                  currentSong?.coverUrl ??
+                  'http://p4.music.126.net/5guhqPBTcIrrhLBotgaT6w==/109951170048511751.jpg?param=34y34'
+                }
                 alt={songName}
               />
             </div>
@@ -145,11 +149,7 @@ const Player: React.FC<IProps> = () => {
             </div>
             <Tooltip
               title={
-                playMode === 'order'
-                  ? '顺序播放'
-                  : playMode === 'single'
-                  ? '单曲循环'
-                  : '随机播放'
+                playMode === 'order' ? '顺序播放' : playMode === 'single' ? '单曲循环' : '随机播放'
               }
             >
               <div className="icon-btn" onClick={handleToggleMode}>

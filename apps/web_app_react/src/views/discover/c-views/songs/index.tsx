@@ -8,6 +8,7 @@ import SongItem from '@/components/SongItem'
 import { useAppDispatch, useAppSelector } from '@/stores'
 import { fetchSongsDataAction } from './store/songs'
 import MyEmpty from '@/components/my-empty'
+import { useSearchParams } from 'react-router-dom'
 
 interface IProps {
   children?: ReactNode
@@ -15,13 +16,25 @@ interface IProps {
 
 const Songs: React.FC<IProps> = () => {
   const dispatch = useAppDispatch()
+  const [searchParams] = useSearchParams()
   const { songsList } = useAppSelector((state) => ({
     songsList: state.songs.songsList,
   }))
 
-  useEffect(() => {
-    dispatch(fetchSongsDataAction())
-  }, [dispatch])
+// 页面初始加载
+  // useEffect(() => {
+  //   dispatch(fetchSongsDataAction())
+  // }, [dispatch])
+
+  useEffect(()=>{
+    let id = searchParams.get('id')
+    if(id){
+      dispatch(fetchSongsDataAction(id))
+    }
+    // dispatch(fetchSongsDataAction())
+  },[dispatch,songsList])
+
+
   const [isShowCategory, setIsShowCategory] = useState(false)
   const handlePropagation = (e: React.MouseEvent) => {
     // e.stopPropagation()

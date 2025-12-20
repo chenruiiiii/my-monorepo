@@ -1,6 +1,7 @@
 import { PersonalizedWrapper } from './../c-cnps/personalized/style'
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import {
+  getHomeRankingApi,
   getHotRecommendApi,
   getHotStreamersApi,
   getNewAlbumListApi,
@@ -8,7 +9,7 @@ import {
   getRecommendApi,
   getResidentSingersApi,
 } from '../service/recommend'
-import { BannerItem, HotRecommendItem, NewAlbum } from '../types'
+import { BannerItem, HotRecommendItem, NewAlbum, HomeRankingItem } from '../types'
 import { Singer } from '@/types/modules'
 
 export const fetchRecommendDataAction = createAsyncThunk('fetch-data', (_, { dispatch }) => {
@@ -31,6 +32,11 @@ export const fetchRecommendDataAction = createAsyncThunk('fetch-data', (_, { dis
   getHotStreamersApi().then((res) => {
     dispatch(changeHotStreamersAction(res))
   })
+  getHomeRankingApi().then((res) => {
+    console.log(res.list)
+
+    dispatch(changeHotStreamersAction(res.list))
+  })
 })
 
 interface IInitialState {
@@ -40,6 +46,7 @@ interface IInitialState {
   newAlbumList: NewAlbum[]
   residentSingers: Singer[]
   hotStreamers: Singer[]
+  homeRanking: HomeRankingItem[]
 }
 
 const initialState: IInitialState = {
@@ -49,6 +56,7 @@ const initialState: IInitialState = {
   newAlbumList: [],
   residentSingers: [],
   hotStreamers: [],
+  homeRanking: [],
 }
 
 const recommendSlice = createSlice({
@@ -74,6 +82,9 @@ const recommendSlice = createSlice({
     },
     changeHotStreamersAction(state, { payload }) {
       state.hotStreamers = payload
+    },
+    changeHomeRankingAction(state, { payload }) {
+      state.homeRanking = payload
     },
   },
   extraReducers: (builder) => {

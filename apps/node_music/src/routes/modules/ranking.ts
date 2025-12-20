@@ -12,7 +12,7 @@ router.get('/all-ranking-types', (req, res, next) => {
       {
         id: '@id',
         name: '@ctitle',
-        cover_url: '@image',
+        cover_url: '@image(40x40)',
         update_time: '@datetime',
         'typeList|10-20': [
           {
@@ -64,6 +64,26 @@ router.get('/ranking', (req, res, next) => {
         singer: '@cname',
         cover: '@image("200x200")',
         delta: '@integer(1, 100)',
+      },
+    ],
+  })
+  res.send(handleSuccessData(data))
+})
+
+// 获取首页榜单数据
+router.get('/home-ranking', (req, res, next) => {
+  const data = mockjs.mock({
+    'list|3': [
+      {
+        id: '@id',
+        title: '@ctitle(3)',
+        coverImg: '@image("150x150")',
+        songs: [
+          {
+            id: '@id',
+            title: '@ctitle(2,6)',
+          },
+        ],
       },
     ],
   })

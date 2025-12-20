@@ -16,13 +16,9 @@ const PersonalizedRecommend: React.FC<IProps> = () => {
     title: '每日歌曲推荐',
     description: '根据你的口味生成，每天6:00更新',
   }
-  const { personalizedList } = useAppSelector((state) => {
-    console.log(state.recommend.personalizedList, 0)
-
-    return {
-      personalizedList: state.recommend.personalizedList,
-    }
-  })
+  const { personalizedList } = useAppSelector((state) => ({
+    personalizedList: state.recommend.personalizedList,
+  }))
   return (
     <PersonalizedWrapper>
       <AreaHeaderV1 title="个性化推荐" moreLink="/discover"></AreaHeaderV1>

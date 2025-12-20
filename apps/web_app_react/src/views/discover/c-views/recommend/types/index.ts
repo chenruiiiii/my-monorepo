@@ -19,3 +19,15 @@ export interface NewAlbum {
   cover: string
   title: string
 }
+
+export interface Song {
+  id: string
+  title: string
+}
+
+export interface HomeRankingItem {
+  id: string
+  title: string
+  coverImg: string
+  songs: Song[]
+}

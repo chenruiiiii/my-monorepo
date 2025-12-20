@@ -18,14 +18,11 @@ const initialState: IState = {
   songsList: [],
 }
 
-export const fetchSongsDataAction = createAsyncThunk(
-  'fetch-songs',
-  (_, { dispatch }) => {
-    getSongsModule().then((res) => {
-      dispatch(changeSongsListAction(res))
-    })
-  }
-)
+export const fetchSongsDataAction = createAsyncThunk('fetch-songs', (id: string, { dispatch }) => {
+  getSongsModule(id).then((res) => {
+    dispatch(changeSongsListAction(res))
+  })
+})
 
 const SongsStore = createSlice({
   name: 'songs',

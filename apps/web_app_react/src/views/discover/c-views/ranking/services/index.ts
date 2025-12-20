@@ -8,6 +8,7 @@ export const getAllRankingTypesApi = () => {
 
 export const getRankingDetailApi = (id: string) => {
   return HTTP.get({
-    url: '/ranking?id=' + id,
+    url: '/ranking',
+    params: { id },
   })
 }

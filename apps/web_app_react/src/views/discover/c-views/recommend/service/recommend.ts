@@ -53,3 +53,12 @@ export const getHotStreamersApi = () => {
     url: '/hot-streamers',
   })
 }
+
+/**
+ * @description 获取推荐歌单
+ * */
+export const getHomeRankingApi = () => {
+  return HTTP.get({
+    url: '/home-ranking',
+  })
+}

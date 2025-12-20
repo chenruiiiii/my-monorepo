@@ -2,6 +2,7 @@ import React, { memo } from 'react'
 import type { ReactNode } from 'react'
 import { RankingItemType, TypeItem } from '../../types'
 import { RankingItemWrapper } from './style'
+import { useNavigate } from 'react-router-dom'
 
 interface IProps {
   children?: ReactNode
@@ -10,8 +11,13 @@ interface IProps {
 
 const RankingItem: React.FC<IProps> = (props) => {
   const { item } = props
+  const navigate = useNavigate()
   const getRankingItemDetail = (id: string) => {
     console.log('点击了排行榜：', id)
+    navigate({
+      pathname: '/discover/ranking',
+      search: `?id=${id}`,
+    })
   }
   return (
     <RankingItemWrapper>

@@ -5,6 +5,7 @@ import { List, Space, Typography } from 'antd'
 import { FolderAddOutlined, PlayCircleOutlined, PlusSquareOutlined } from '@ant-design/icons'
 import Paragraph from 'antd/es/skeleton/Paragraph'
 import { RankingItemWrapper } from './style'
+import { useAppSelector } from '@/stores'
 
 interface IProps {
   children?: ReactNode
@@ -16,6 +17,8 @@ interface IProps {
 const RankColumn: React.FC<IProps> = (props) => {
   const { Paragraph, Text } = Typography
   const { title, cover, data } = props
+  console.log(data, 6)
+
   return (
     <RankingItemWrapper>
       <RankCard>
@@ -26,7 +29,7 @@ const RankColumn: React.FC<IProps> = (props) => {
             <div className="mask" />
           </div>
           <div className="rank-info">
-            <h3>{title}</h3>
+            <h3 className="cursor">{title}</h3>
             <Space size={8}>
               <PlayCircleOutlined className="icon-btn play" />
               <FolderAddOutlined className="icon-btn fav" />
