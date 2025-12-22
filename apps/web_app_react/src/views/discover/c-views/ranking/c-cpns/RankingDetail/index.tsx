@@ -10,11 +10,9 @@ interface IProps {
 }
 
 const RankingDetail: React.FC<IProps> = () => {
-  const { rankingDetail } = useAppSelector((state) => {
-    return {
+  const { rankingDetail } = useAppSelector((state) => ( {
       rankingDetail: state.ranking.rankingDetail,
-    }
-  })
+    }))
 
   return (
     <RankingDetailWrapper>

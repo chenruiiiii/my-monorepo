@@ -41,6 +41,7 @@ const initialState: IState = {
 }
 
 export const fetchRankingDataAction = createAsyncThunk('fetch-ranking', (_, { dispatch }) => {
+  
   getAllRankingTypesApi().then((res) => {
     dispatch(changeListAction(res.list))
   })
@@ -49,6 +50,7 @@ export const fetchRankingDataAction = createAsyncThunk('fetch-ranking', (_, { di
 export const fetchRankingDetailAction = createAsyncThunk(
   'fetch-ranking-detail',
   (id: string, { dispatch }) => {
+  console.log(2);
     getRankingDetailApi(id).then((res) => {
       dispatch(changeRankingDetailAction(res))
     })

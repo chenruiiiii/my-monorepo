@@ -33,9 +33,7 @@ export const fetchRecommendDataAction = createAsyncThunk('fetch-data', (_, { dis
     dispatch(changeHotStreamersAction(res))
   })
   getHomeRankingApi().then((res) => {
-    console.log(res.list)
-
-    dispatch(changeHotStreamersAction(res.list))
+    dispatch(changeHomeRankingAction(res.list))
   })
 })
 
@@ -65,11 +63,9 @@ const recommendSlice = createSlice({
   reducers: {
     changeBannersAction(state, { payload }) {
       state.banners = payload
-      console.log(2, state.banners)
     },
     changeHotRecommendListAction(state, { payload }) {
       state.hotRecommendList = payload
-      console.log(3, state.hotRecommendList)
     },
     changePersonalizedAction(state, { payload }) {
       state.personalizedList = payload
@@ -106,5 +102,6 @@ export const {
   changePersonalizedAction,
   changeResidentSingersAction,
   changeHotStreamersAction,
+  changeHomeRankingAction
 } = recommendSlice.actions
 export default recommendSlice.reducer

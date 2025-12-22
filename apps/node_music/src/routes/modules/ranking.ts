@@ -78,12 +78,27 @@ router.get('/home-ranking', (req, res, next) => {
         id: '@id',
         title: '@ctitle(3)',
         coverImg: '@image("150x150")',
-        songs: [
-          {
-            id: '@id',
-            title: '@ctitle(2,6)',
-          },
-        ],
+        lirics:`<div>天空之城。@id(3,10)</div>
+              <div>此刻在你身旁的夜里</div>
+              <div>总想著你越来越远</div>`,
+        'songList|10': [
+                      {
+                        id: '@id',
+                        title: '@ctitle(2,6)',
+                        alias: '@ctitle(3,8)',
+                        duration: function () {
+                          const min = mockjs.Random.integer(2, 5)
+                          const sec = mockjs.Random.integer(0, 59)
+                          return `0${min}:${sec < 10 ? '0' + sec : sec}`
+                        },
+                        singer: '@cname',
+                        cover: '@image("200x200")',
+                        delta: '@integer(1, 100)',
+                                lirics:`<div>天空之城。@id(3,10)</div>
+                      <div>此刻在你身旁的夜里</div>
+                      <div>总想著你越来越远</div>`,
+                      },
+                    ],
       },
     ],
   })

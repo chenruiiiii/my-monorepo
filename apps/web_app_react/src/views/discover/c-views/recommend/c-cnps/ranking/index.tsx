@@ -27,8 +27,7 @@ const Ranking: React.FC<IProps> = () => {
       <RankSection>
         <Row>
           {/* 这里利用 Antd 的 Col 均分 24 栅格 */}
-          {homeRanking.map((item, index) => {
-            return (
+          {homeRanking.map((item, index) => (
               <Col span={8} className="rank-col border-r" key={item.title}>
                 <RankingItem
                   title={item.title}
@@ -38,7 +37,7 @@ const Ranking: React.FC<IProps> = () => {
                 />
               </Col>
             )
-          })}
+          )}
         </Row>
       </RankSection>
     </RankingWrapper>

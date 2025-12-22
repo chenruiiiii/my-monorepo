@@ -30,7 +30,9 @@ export const HeaderLeft = styled.div`
 
   .title-list {
     display: flex;
+    width: 90%;
     line-height: 70px;
+    justify-content: center;
 
     .item {
       position: relative;

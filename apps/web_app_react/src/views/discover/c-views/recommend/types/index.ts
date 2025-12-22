@@ -11,6 +11,7 @@ export interface HotRecommendItem {
   type: string
   viewCount: string
   title?: string
+  songList?: any[]
 }
 
 export interface NewAlbum {

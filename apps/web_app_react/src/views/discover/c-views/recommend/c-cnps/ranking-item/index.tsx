@@ -5,7 +5,9 @@ import { List, Space, Typography } from 'antd'
 import { FolderAddOutlined, PlayCircleOutlined, PlusSquareOutlined } from '@ant-design/icons'
 import Paragraph from 'antd/es/skeleton/Paragraph'
 import { RankingItemWrapper } from './style'
-import { useAppSelector } from '@/stores'
+import { useAppSelector, useAppDispatch } from '@/stores'
+import { setCurrentSong } from '@/stores/modules/player'
+import { usePlaylist } from '@/composables/usePlaylist'
 
 interface IProps {
   children?: ReactNode
@@ -17,7 +19,37 @@ interface IProps {
 const RankColumn: React.FC<IProps> = (props) => {
   const { Paragraph, Text } = Typography
   const { title, cover, data } = props
-  console.log(data, 6)
+  const dispatch = useAppDispatch()
+  const { addSongToPlaylist, addSongsToPlaylist } = usePlaylist()
+
+  const handlePlaySong = (item: any) => {
+    const songData = {
+      id: item.id,
+      title: item.title,
+      artist: item.singer || item.artist,
+      coverUrl: item.cover || '',
+      url: item.url,
+      currentProgress: 0,
+      currentTime: '00:00',
+      totalTime: item.duration || '00:00',
+      currentVolume: 60
+    }
+    dispatch(setCurrentSong(songData))
+  }
+
+  const handlePlayAll = () => {
+    if (data && data.length > 0) {
+      handlePlaySong(data[0])
+    }
+  }
+
+  const handleAddToPlaylist = (item: any) => {
+    addSongToPlaylist(item)
+  }
+
+  const handleAddAllToPlaylist = () => {
+    addSongsToPlaylist(data)
+  }
 
   return (
     <RankingItemWrapper>
@@ -31,8 +63,8 @@ const RankColumn: React.FC<IProps> = (props) => {
           <div className="rank-info">
             <h3 className="cursor">{title}</h3>
             <Space size={8}>
-              <PlayCircleOutlined className="icon-btn play" />
-              <FolderAddOutlined className="icon-btn fav" />
+              <PlayCircleOutlined className="icon-btn play" onClick={handlePlayAll} />
+              <FolderAddOutlined className="icon-btn fav" onClick={handleAddAllToPlaylist} />
             </Space>
           </div>
         </div>
@@ -45,7 +77,7 @@ const RankColumn: React.FC<IProps> = (props) => {
           renderItem={(item, index) => (
             <StyledListItem $isEven={index % 2 !== 0}>
               <div className="rank-num">
-                <span className={item.rank <= 3 ? 'top-three' : ''}>{item.rank}</span>
+                <span className={item.rank <= 3 ? 'top-three' : ''}>{index+1}.</span>
               </div>
               <div className="song-name">
                 <Paragraph ellipsis={{ rows: 1 }} style={{ margin: 0, fontSize: '12px' }}>
@@ -54,9 +86,9 @@ const RankColumn: React.FC<IProps> = (props) => {
               </div>
               <div className="hover-actions">
                 {/* 鼠标悬浮时显示的操作图标 */}
-                <PlayCircleOutlined className="action-icon" />
+                <PlayCircleOutlined className="action-icon" onClick={() => handlePlaySong(item)} />
                 <PlusSquareOutlined className="action-icon" />
-                <FolderAddOutlined className="action-icon" />
+                <FolderAddOutlined className="action-icon" onClick={() => handleAddToPlaylist(item)} />
               </div>
             </StyledListItem>
           )}

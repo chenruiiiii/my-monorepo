@@ -8,12 +8,12 @@ import {
   SwapOutlined,
   UnorderedListOutlined,
 } from '@ant-design/icons'
-import { Tooltip } from 'antd'
+import { Divider, Tooltip } from 'antd'
 import type { ReactNode } from 'react'
-import React, { memo, useRef, useState } from 'react'
+import React, { memo, useRef, useState, useEffect } from 'react'
 
-import { useAppSelector } from '@/stores'
-import { changeIsLocked } from '@/stores/modules/player'
+import { useAppSelector, useAppDispatch } from '@/stores'
+import { changeIsLocked, setCurrentSong, togglePlay, setVolume, toggleMute, setProgress, setCurrentTime, setTotalTime, nextSong, prevSong, setPlayMode, addToPlaylist, removeFromPlaylist, setLoading, setError } from '@/stores/modules/player'
 import { useNavigate } from 'react-router-dom'
 import {
   CenterWrapper,
@@ -23,6 +23,7 @@ import {
   PlaylistWrapper,
   RightWrapper,
 } from './style'
+import MyEmpty from '../my-empty'
 
 interface IProps {
   children?: ReactNode
@@ -31,29 +32,123 @@ interface IProps {
 const Player: React.FC<IProps> = () => {
   const [isShow, setIsShow] = useState(true)
   const [showPlaylist, setShowPlaylist] = useState(false)
-  const [volume, setVolume] = useState(60)
-  const [progress, setProgress] = useState(35)
-  const [playMode, setPlayMode] = useState<'order' | 'single' | 'shuffle'>('order')
   const barRef = useRef<HTMLDivElement | null>(null)
   const volumeBarRef = useRef<HTMLDivElement | null>(null)
   const playerRef = useRef<HTMLDivElement | null>(null)
-  const { isPlaying, currentSong, isLocked, songList } = useAppSelector((state) => ({
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const dispatch = useAppDispatch()
+  const { isPlaying, currentSong, isLocked, songList, volume, isMuted, isLoading, error, playMode } = useAppSelector((state) => ({
     ...state.player,
   }))
   const navigate = useNavigate()
 
-  const songName = currentSong?.title ?? '天空之城'
-  const artistName = currentSong?.artist ?? '佚名'
+  const songName = currentSong?.title ?? '---'
+  const artistName = currentSong?.artist ?? '--'
 
-  const currentTime = currentSong?.currentTime ?? '03:36'
-  const totalTime = currentSong?.totalTime ?? '03:44'
+  const currentTime = currentSong?.currentTime ?? '00:00'
+  const totalTime = currentSong?.totalTime ?? '00:00'
+  const currentProgress = currentSong?.currentProgress ?? 0
+
+  // Handle audio playback based on isPlaying state
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.play().catch(error => {
+          console.error('Audio play failed:', error)
+          dispatch(setError('播放失败'))
+        })
+      } else {
+        audioRef.current.pause()
+      }
+    }
+  }, [isPlaying, dispatch])
+
+  // Handle audio source change when currentSong updates
+  useEffect(() => {
+    if (audioRef.current && currentSong?.id) {
+      dispatch(setLoading(true))
+      // For demo purposes, using a placeholder audio URL
+      // In real app, you would use actual song URL from currentSong
+      audioRef.current.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+      audioRef.current.load()
+      
+      audioRef.current.onloadeddata = () => {
+        dispatch(setLoading(false))
+        if (isPlaying) {
+          audioRef.current?.play().catch(error => {
+            console.error('Audio play failed:', error)
+            dispatch(setError('播放失败'))
+          })
+        }
+      }
+      
+      audioRef.current.onerror = () => {
+        dispatch(setLoading(false))
+        dispatch(setError('音频加载失败'))
+      }
+    }
+  }, [currentSong?.id, isPlaying, dispatch])
+
+  // Update progress and time based on audio element
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    const updateTime = () => {
+      const current = audio.currentTime
+      const duration = audio.duration || 0
+      const progressPercent = duration > 0 ? (current / duration) * 100 : 0
+      
+      dispatch(setProgress(progressPercent))
+      dispatch(setCurrentTime(formatTime(current)))
+      dispatch(setTotalTime(formatTime(duration)))
+    }
+
+    const handleEnded = () => {
+      dispatch(nextSong())
+    }
+
+    audio.addEventListener('timeupdate', updateTime)
+    audio.addEventListener('ended', handleEnded)
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime)
+      audio.removeEventListener('ended', handleEnded)
+    }
+  }, [dispatch])
+
+  // Handle volume changes
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = isMuted ? 0 : volume / 100
+    }
+  }, [volume, isMuted])
+
+  // Format time helper
+  const formatTime = (seconds: number): string => {
+    if (isNaN(seconds)) return '00:00'
+    const mins = Math.floor(seconds / 60)
+    const secs = Math.floor(seconds % 60)
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
+  }
 
   const handleToggleMode = () => {
-    setPlayMode((prev) => {
-      if (prev === 'order') return 'single'
-      if (prev === 'single') return 'shuffle'
-      return 'order'
-    })
+    const modes: ('order' | 'single' | 'shuffle')[] = ['order', 'single', 'shuffle']
+    const currentIndex = modes.indexOf(playMode)
+    const nextMode = modes[(currentIndex + 1) % modes.length]
+    dispatch(setPlayMode(nextMode))
+  }
+
+  const handlePlayPause = () => {
+    dispatch(togglePlay())
+  }
+
+  const handlePrevSong = () => {
+    dispatch(prevSong())
+  }
+
+  const handleNextSong = () => {
+    dispatch(nextSong())
   }
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -77,11 +172,13 @@ const Player: React.FC<IProps> = () => {
   }
 
   return (
-    <PlayerWrapper
-      ref={playerRef}
-      // onMouseEnter={() => setIsShow(true)}
-      // onMouseLeave={()=>setIsShow(false)}
-    >
+    <>
+      <audio ref={audioRef} />
+      <PlayerWrapper
+        ref={playerRef}
+        // onMouseEnter={() => setIsShow(true)}
+        // onMouseLeave={()=>setIsShow(false)}
+      >
       <div className="lock cursor" onClick={() => changeIsLocked(!isLocked)}>
         {isLocked ? '🔒' : '🔓'}
       </div>
@@ -119,7 +216,7 @@ const Player: React.FC<IProps> = () => {
               <span>{currentTime}</span>
               <div className="bar" ref={barRef} onClick={handleSeek}>
                 <div className="bar-buffer" />
-                <div className="bar-current" style={{ width: `${progress}%` }} />
+                <div className="bar-current" style={{ width: `${currentProgress}%` }} />
               </div>
               <span>{totalTime}</span>
             </div>
@@ -164,7 +261,7 @@ const Player: React.FC<IProps> = () => {
             <Tooltip title="打开播放列表">
               <div className="playlist-count" onClick={() => setShowPlaylist(true)}>
                 <UnorderedListOutlined style={{ marginRight: 4 }} />
-                {songList.length || 19}
+                {songList.length || 0}
               </div>
             </Tooltip>
           </RightWrapper>
@@ -179,32 +276,38 @@ const Player: React.FC<IProps> = () => {
           <PlaylistWrapper>
             <div className="left-panel">
               <div className="header">
-                <div className="title">播放列表（{songList.length || 19}）</div>
+                <div className="title">播放列表（{songList.length || 0}）</div>
                 <div className="close" onClick={() => setShowPlaylist(false)}>
                   ✕
                 </div>
               </div>
               <div className="song-list">
-                {(songList.length ? songList : new Array(10).fill(null)).map((song, index) => (
+                {songList && songList.length>0 ?songList.map((song, index) => (
                   <div key={song?.id ?? index} className="song-item">
                     <div className="song-info">
-                      <span className="song-main">{song?.title ?? `天空之城`}</span>
-                      <span className="song-artist">{song?.artist ?? '取十三'}</span>
+                      <span className="song-main">{song?.title ?? `---`}</span>
+                      <span className="song-artist">{song?.artist ?? '---'}</span>
                     </div>
-                    <div className="song-time">{song?.totalTime ?? '03:44'}</div>
+                    <div className="song-time">{song?.totalTime ?? '00:00'}</div>
                   </div>
-                ))}
+                )):<MyEmpty/>}
+
               </div>
             </div>
             <div className="right-panel">
-              <div>天空之城。</div>
-              <div>此刻在你身旁的夜里</div>
-              <div>总想著你越来越远</div>
+              {currentSong?.lirics ? (
+                <div dangerouslySetInnerHTML={{ __html: currentSong.lirics }} />
+              ) : (
+                <div>
+                  <div>暂无歌词</div>
+                </div>
+              )}
             </div>
           </PlaylistWrapper>
         </>
       )}
     </PlayerWrapper>
+    </>
   )
 }
 

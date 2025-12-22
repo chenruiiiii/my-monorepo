@@ -307,6 +307,7 @@ export const PlaylistWrapper = styled.div`
     height: 240px;
     overflow-y: auto;
     padding: 0 20px;
+    margin: auto;
   }
 
   .song-item {

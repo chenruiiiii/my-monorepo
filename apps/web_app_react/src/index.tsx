@@ -11,6 +11,8 @@ import { HashRouter } from 'react-router-dom'
 import store from './stores'
 import { ThemeProvider } from 'styled-components'
 import theme from './assets/theme'
+import { localCache } from './utils/cache'
+import { setPlaylist } from './stores/modules/player'
 
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement)
 root.render(

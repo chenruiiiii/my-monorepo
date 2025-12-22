@@ -21,19 +21,14 @@ const Songs: React.FC<IProps> = () => {
     songsList: state.songs.songsList,
   }))
 
-// 页面初始加载
-  // useEffect(() => {
-  //   dispatch(fetchSongsDataAction())
-  // }, [dispatch])
-
-  useEffect(()=>{
-    let id = searchParams.get('id')
-    if(id){
+  // 页面初始加载
+  useEffect(() => {
+    let id = searchParams.get('id') || ''
+    // if (id) {
       dispatch(fetchSongsDataAction(id))
-    }
+    // }
     // dispatch(fetchSongsDataAction())
-  },[dispatch,songsList])
-
+  }, [dispatch,searchParams])
 
   const [isShowCategory, setIsShowCategory] = useState(false)
   const handlePropagation = (e: React.MouseEvent) => {
@@ -45,7 +40,7 @@ const Songs: React.FC<IProps> = () => {
       <div className="playlist-page-container">
         <div className="playlist-header">
           <div className="header-left" onClick={() => handlePropagation}>
-            {isShowCategory && <Category />}
+            {isShowCategory && <Category handleShow={setIsShowCategory} />}
             <h2 className="title">全部</h2>
             <button
               className="category-selector"
@@ -55,20 +50,20 @@ const Songs: React.FC<IProps> = () => {
             </button>
           </div>
           <div className="header-right">
-            <a href="#" className="hot-button">
+            {/* <a href="#" className="hot-button">
               热门
-            </a>
+            </a> */}
           </div>
         </div>
 
         <div className="playlist-grid">
-          {songsList &&songsList.length>0?
-            (songsList.map((item: any, index: number) => (
+          {songsList && songsList.length > 0 ? (
+            songsList.map((item: any, index: number) => (
               <SongItem IInfo={item} key={index}></SongItem>
             ))
-          )
-            :<MyEmpty/>
-          }
+          ) : (
+            <MyEmpty />
+          )}
         </div>
       </div>
     </SongsWrapper>

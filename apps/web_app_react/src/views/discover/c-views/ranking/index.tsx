@@ -22,6 +22,7 @@ const Ranking: React.FC<IProps> = () => {
   }, [dispatch])
 
   useEffect(() => {
+    console.log('useEffect 2 - fetchRankingDetailAction called', { searchParams, list })
     let id = searchParams.get('id')
 
     if (!id && list && list.length > 0 && list[0].typeList && list[0].typeList.length > 0) {
